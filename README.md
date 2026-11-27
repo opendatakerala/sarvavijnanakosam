@@ -1,14 +1,42 @@
-# Sarvavijnanakosam
-Index Repo for Sarvavijnanakosam and others publications by the State Institute of Encyclopaedic Publications under the Department of Cultural Affairs, Government of Kerala, India
+# Sarvavijnanakosam – static mirror
 
-# Index 
-Titile Index Data Scrapped from [പ്രസിദ്ധീകരണങ്ങള്‍/സര്‍വവിജ്ഞാനകോശം-ഹോം](https://sarva.kerala.gov.in/ml/പ്രസിദ്ധീകരണങ്ങള്‍/സര്‍വവിജ്ഞാനകോശം-ഹോം/)
+A static, mobile-friendly copy of the Sarvavijnanakosam web edition
+(web-edition.sarvavijnanakosam.gov.in, now offline), built from the Sarvavijnanakosam text in the
+[SMC Corpus](https://gitlab.com/smc/corpus/-/tree/master/text/sarvavijnanakosam?ref_type=heads). Intended for https://opendatakerala.org/sarvavijnanakosam/
 
-# Idea
-On 25 March 2024, Manoj Karingamadathil have a [interaction section at Kerala State Institute of Encyclopaedic Publications Staff's on topic "ഓൺലൈൻ വിജ്ഞാനകോശ മേഖലയിലെ നൂതന പ്രവണതകളും സാധ്യതകളും"](https://twitter.com/manojkmohan/status/1772080529329823971). Sarvavijnanakosam now uses very old instance of [MediaWiki (Ver 1.14.0)](web-edition.sarvavijnanakosam.gov.in/index.php?title=Special:Version) facing multiple issues with search dificulties. For convicing them the possibilites we just quickly maid a demo with a better mvp search interface from a CSV file and deployment using github pages, and papaparse and  html/javascript. 
+## What is in `site/`
 
-Data Scrapping and Idea Conspet - Manoj Karingamadathil
-Code and Design - Akshay S Dinesh
+| Path | Contents |
+|---|---|
+| `index.html` | Search (Malayalam, Manglish transliteration, English names), volume list, random article |
+| `a/<slug>.html` | 6,036 articles rendered from wikitext |
+| `v/01.html … v/16.html` | Every title in each volume (15,659 index entries) |
+| `c/` | 108 category pages |
+| `data/index.json` | Search index |
+| `assets/` | CSS, JS, Manjari font (SIL OFL), logo, banner |
 
-# License 
-Data Under CC-0 License.
+All pages use relative links, so the folder works under any sub-path.
+Old MediaWiki links keep working through `index.html?title=<തലക്കെട്ട്>`,
+which redirects to the article.
+
+
+## Rebuild
+
+```
+python3 build/build.py <backup>/pages Sarvavijnanakosam.csv site
+```
+
+Needs Python 3 only (standard library).
+
+## Known gaps
+
+* 2,426 files in the backup are empty, and about 7,000 index titles have no
+  backup file. These titles still appear in search and volume lists, marked
+  "ലേഖനം ലഭ്യമല്ല".
+* Images were not in the backup. Captions are kept as placeholders.
+* `<math>` formulas are shown as TeX source.
+
+An OpenDataKerala Initiative. Idea Concept – Manoj Karingamadathil. Code and Design – Akshay S Dinesh.
+
+Content: GNU FDL (State Institute of Encyclopaedic Publications, Govt. of Kerala).
+Font: Manjari by Swathanthra Malayalam Computing, SIL Open Font License.
